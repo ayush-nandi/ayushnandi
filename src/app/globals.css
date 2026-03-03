@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f1eb;
+  --bg-soft: #f0e9df;
+  --surface: #fffaf4;
+  --line: #d7cec1;
+  --line-strong: #b8aa97;
+  --text: #2f2a24;
+  --text-muted: #6b645b;
+  --text-soft: #8e8579;
+  --accent: #8f7059;
+  --accent-soft: #a98a72;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --font-sans: var(--font-body);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(176, 145, 116, 0.09), transparent 32%),
+    radial-gradient(circle at 100% 8%, rgba(160, 133, 108, 0.08), transparent 35%),
+    linear-gradient(180deg, var(--bg) 0%, #f7f3ed 100%);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), "Segoe UI", sans-serif;
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #d8c5b2;
+  color: #221f1a;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ebe3d8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c3b39f;
+  border-radius: 999px;
+}
+
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.018;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.75' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.site-section {
+  padding: clamp(4rem, 7vw, 6rem) 1.5rem;
+}
+
+.site-section.alt {
+  background: rgba(255, 250, 244, 0.7);
+  border-top: 1px solid rgba(184, 170, 151, 0.4);
+  border-bottom: 1px solid rgba(184, 170, 151, 0.4);
+}
+
+.inner-wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 1.9rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.section-title {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(1.95rem, 4.6vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+}
+
+.section-lead {
+  margin: 1.05rem 0 0;
+  max-width: 64ch;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid rgba(184, 170, 151, 0.5);
+  border-radius: var(--radius-md);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.3rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #f9f4ed;
+}
+
+.btn-primary:hover {
+  background: var(--accent-soft);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 170, 151, 0.52);
+  padding: 0.3rem 0.72rem;
+  background: #f8f2e9;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+
+.timeline-line {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(184, 170, 151, 0.9) 12%,
+    rgba(184, 170, 151, 0.9) 88%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 768px) {
+  .site-section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

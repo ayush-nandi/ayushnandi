@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const sora = Sora({
@@ -58,7 +59,10 @@ export default function RootLayout({
       lang="en"
       className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="noise">{children}</body>
+      <body className="noise">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
